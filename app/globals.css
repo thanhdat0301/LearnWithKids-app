@@ -1,26 +1,744 @@
+/* Google Fonts Import */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap");
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Parent Zone Colors */
+  --parent-bg: #ffffff;
+  --parent-text: #1e293b;
+  --parent-primary: #1e40af;
+  --parent-secondary: #64748b;
+  --parent-accent: #3b82f6;
+
+  /* Kids Zone Colors */
+  --kids-bg: #fef3c7;
+  --kids-primary: #ef4444;
+  --kids-secondary: #fbbf24;
+  --kids-success: #84cc16;
+  --kids-orange: #f97316;
+
+  /* Neutral */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-600: #4b5563;
+  --gray-900: #111827;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Global UI Scale Reduction for Better Screen Fit */
+html {
+  /* Reduce base font size from default 16px to 14px */
+  font-size: 14px;
+}
+
+/* Scale down container max-widths for medium screens */
+@media (min-width: 768px) and (max-width: 1536px) {
+  .container {
+    max-width: 90%;
+  }
+}
+
+/* Compact spacing utilities - Override Tailwind defaults */
+button,
+input,
+select,
+textarea {
+  font-size: 0.9rem; /* Slightly smaller text in form elements */
+}
+
+/* Reduce default padding/margin for cards and containers */
+.rounded-3xl {
+  border-radius: 1.25rem; /* Reduced from 1.5rem */
+}
+
+.rounded-2xl {
+  border-radius: 0.875rem; /* Reduced from 1rem */
+}
+
+/* Parent Zone Typography */
+.font-parent {
+  font-family: "Inter", sans-serif;
+}
+
+/* Kids Zone Typography */
+.font-kids {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+}
+
+/* Utility Classes */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animation Classes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 🎨 NEW: Shake animation for wrong answers */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-10px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+/* 🎨 NEW: Celebration jump for correct answers */
+@keyframes celebrationJump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-30px) scale(1.1);
+  }
+  50% {
+    transform: translateY(-40px) scale(1.15) rotate(5deg);
+  }
+  70% {
+    transform: translateY(-20px) scale(1.05) rotate(-5deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+/* 🎨 NEW: Wiggle animation for interactive elements */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+/* 🎨 NEW: Glow pulse for focus elements */
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5),
+      0 0 10px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8),
+      0 0 30px rgba(59, 130, 246, 0.5), 0 0 40px rgba(59, 130, 246, 0.3);
+  }
+}
+
+/* 🎨 NEW: Float animation for map nodes */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 🎨 NEW: Confetti explosion */
+@keyframes confettiPop {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* 🎨 NEW: Rainbow border animation */
+@keyframes rainbowBorder {
+  0% {
+    border-color: #ef4444;
+  }
+  14% {
+    border-color: #f97316;
+  }
+  28% {
+    border-color: #fbbf24;
+  }
+  42% {
+    border-color: #84cc16;
+  }
+  57% {
+    border-color: #06b6d4;
+  }
+  71% {
+    border-color: #3b82f6;
+  }
+  85% {
+    border-color: #8b5cf6;
+  }
+  100% {
+    border-color: #ef4444;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-celebration {
+  animation: celebrationJump 0.6s ease-out;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-rainbow-border {
+  animation: rainbowBorder 3s linear infinite;
+}
+
+/* Hover effects for child-friendly interactions */
+.hover-grow {
+  transition: transform 0.2s ease;
+}
+
+.hover-grow:hover {
+  transform: scale(1.1);
+}
+
+.hover-bounce:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --deep-blue: #3034ff;
+    --deep-blue-light: #5256ff;
+    --deep-blue-dark: #2428cc;
+    --deep-blue-fade: rgba(48, 52, 255, 0.2);
+    --deep-blue-glow: rgba(48, 52, 255, 0.3);
+
+    --light-bg: #f8fafc;
+    --light-card: #ffffff;
+    --light-border: #e2e8f0;
+    --light-text: #1e293b;
+    --light-text-muted: #64748b;
+    --light-primary: var(--deep-blue);
+    --light-primary-bg: #ededff;
+    --light-accent: #f1f5f9;
+
+    --dark-bg: #080c16;
+    --dark-card: #111827;
+    --dark-card-hover: #1a2235;
+    --dark-border: #1e2a3e;
+    --dark-border-hover: #2d4056;
+    --dark-text: #f1f5f9;
+    --dark-text-muted: #94a3b8;
+    --dark-primary: var(--deep-blue-light);
+    --dark-primary-hover: #7577ff;
+    --dark-primary-bg: rgba(48, 52, 255, 0.2);
+    --dark-primary-glow: rgba(48, 52, 255, 0.3);
+    --dark-accent: #1e293b;
+    --dark-sidebar: linear-gradient(180deg, #111827 0%, #0c1322 100%);
+    --dark-card-gradient: linear-gradient(145deg, #151d2e 0%, #0e1420 100%);
+    --dark-highlight: rgba(255, 255, 255, 0.05);
+
+    /* Default Light Mappings */
+    --bg: var(--light-bg);
+    --card: var(--light-card);
+    --border: var(--light-border);
+    --text: var(--light-text);
+    --text-muted: var(--light-text-muted);
+    --primary: var(--light-primary);
+    --primary-bg: var(--light-primary-bg);
+    --accent: var(--light-accent);
+    --sidebar-bg: var(--light-card);
+    --card-gradient: var(--light-card);
+    --highlight: transparent;
+  }
+
+  .dark {
+    --bg: var(--dark-bg);
+    --card: var(--dark-card);
+    --border: var(--dark-border);
+    --text: var(--dark-text);
+    --text-muted: var(--dark-text-muted);
+    --primary: var(--dark-primary);
+    --primary-bg: var(--dark-primary-bg);
+    --accent: var(--dark-accent);
+    --sidebar-bg: var(--dark-sidebar);
+    --card-gradient: var(--dark-card-gradient);
+    --highlight: var(--dark-highlight);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Components Classes */
+.deep-ui-sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.deep-ui-card {
+  background: var(--card-gradient);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.dark .deep-ui-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.deep-ui-active {
+  color: var(--primary);
+  background-color: var(--primary-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .deep-ui-active {
+  box-shadow: 0 0 15px var(--dark-primary-glow);
+}
+
+/* Thanh dọc chỉ thị Active */
+.deep-ui-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--primary);
+}
+
+/* Theme Switch Toggle CSS */
+.theme-switch {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  background-color: var(--accent);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dark .theme-switch {
+  background: var(--dark-accent);
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.theme-switch::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--card);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+}
+
+.dark .theme-switch::after {
+  transform: translateX(22px);
+  background: linear-gradient(135deg, var(--deep-blue-light), var(--deep-blue));
+  box-shadow: 0 0 15px var(--deep-blue-glow);
+}
+
+/* Avatar Ring Effect */
+.avatar-ring {
+  position: relative;
+}
+.dark .avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    var(--deep-blue),
+    var(--deep-blue-light),
+    transparent 60%
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+/* 🎨 Enhanced Map Animations */
+
+/* Floating animations for clouds */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+  }
+}
+
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-15px) translateX(-8px);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+/* Flying birds */
+@keyframes fly {
+  0% {
+    transform: translateX(-100px) translateY(0px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px)) translateY(-30px);
+  }
+}
+
+@keyframes fly-delayed {
+  0% {
+    transform: translateX(-100px) translateY(0px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px)) translateY(20px);
+  }
+}
+
+.animate-fly {
+  animation: fly 25s linear infinite;
+}
+
+.animate-fly-delayed {
+  animation: fly-delayed 30s linear infinite;
+}
+
+/* Bobbing effect for islands */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bob-delayed {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-bob {
+  animation: bob 3s ease-in-out infinite;
+}
+
+.animate-bob-delayed {
+  animation: bob-delayed 4s ease-in-out infinite;
+}
+
+/* Floating bubbles */
+@keyframes float-bubble {
+  0% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-float-bubble {
+  animation: float-bubble 5s ease-in-out infinite;
+}
+
+/* Path animations */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes dash-reverse {
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+
+.animate-dash {
+  animation: dash 3s linear infinite;
+}
+
+.animate-dash-reverse {
+  animation: dash-reverse 3s linear infinite;
+}
+
+/* Intense wiggle for cracked lessons */
+@keyframes wiggle-intense {
+  0%,
+  100% {
+    transform: translateX(-1px) rotate(-2deg);
+  }
+  25% {
+    transform: translateX(1px) rotate(2deg);
+  }
+  50% {
+    transform: translateX(-1px) rotate(-1deg);
+  }
+  75% {
+    transform: translateX(1px) rotate(1deg);
+  }
+}
+
+.animate-wiggle-intense {
+  animation: wiggle-intense 0.3s ease-in-out infinite;
+}
+
+/* Pulse glow effect */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Border pulse for SRS */
+@keyframes border-pulse {
+  0%,
+  100% {
+    border-width: 4px;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    border-width: 6px;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+  }
+}
+
+.animate-border-pulse {
+  animation: border-pulse 1.5s ease-in-out infinite;
+}
+
+/* Bounce intense */
+@keyframes bounce-intense {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-bounce-intense {
+  animation: bounce-intense 0.6s ease-in-out infinite;
+}
+
+/* Slow bounce */
+@keyframes bounce-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Sparkle effect */
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Twinkle for stars */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+/* Slow spin */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Pulse slow */
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
 }

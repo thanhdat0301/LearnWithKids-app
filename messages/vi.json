@@ -1,0 +1,32 @@
+{
+  "auth": {
+    "loginTitle": "Chào cả nhà! 👋",
+    "loginSubtitle": "Sẵn sàng cho chuyến phiêu lưu hôm nay chưa?",
+    "emailLabel": "Tài khoản phụ huynh",
+    "emailPlaceholder": "Email của bạn",
+    "passwordLabel": "Bảo mật",
+    "passwordPlaceholder": "Mật khẩu",
+    "showPassword": "HIỆN RA",
+    "hidePassword": "ẨN ĐI",
+    "rememberMe": "Lưu đăng nhập",
+    "forgotPassword": "Quên mật khẩu?",
+    "loginButton": "Bắt đầu học ngay 🚀",
+    "loginWithGoogle": "Tiếp tục với Google",
+    "noAccount": "Chưa có tài khoản?",
+    "registerNow": "Đăng ký miễn phí",
+    "errorInvalid": "Email hoặc mật khẩu chưa đúng rồi. Đừng nản lòng, ba mẹ thử lại một lần nữa nha! 🌟",
+    "errorDisabled": "Tài khoản đang tạm nghỉ ngơi một chút. Liên hệ admin để cùng bé quay lại lớp nhé! 🔒",
+    "errorServer": "Máy chủ đang bận học bài một chút. Ba mẹ đợi vài phút rồi quay lại nhé! 🛠️",
+    "errorNetwork": "Không thể kết nối đến máy chủ. Ba mẹ kiểm tra mạng nhé! 🌐",
+    "errorOther": "Có một lỗi nhỏ xảy ra. Đừng nản lòng, chúng ta cùng thử lại nhé! 🎈",
+    "loading": "Đang kết nối..."
+  },
+  "common": {
+    "learnWithKids": "LEARN WITH KIDS",
+    "conquerKnowledge": "Cùng Con Chinh Phục Tri Thức!",
+    "motivation": "Mỗi bài học là một bước chân đưa bé đến gần hơn với những giấc mơ vĩ đại.",
+    "start": "Bắt đầu",
+    "continue": "Tiếp tục",
+    "back": "Quay lại"
+  }
+}

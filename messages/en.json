@@ -1,0 +1,32 @@
+{
+  "auth": {
+    "loginTitle": "Hello family! 👋",
+    "loginSubtitle": "Ready for today's adventure?",
+    "emailLabel": "Parent account",
+    "emailPlaceholder": "Your email",
+    "passwordLabel": "Security",
+    "passwordPlaceholder": "Password",
+    "showPassword": "SHOW",
+    "hidePassword": "HIDE",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "loginButton": "Start learning now 🚀",
+    "loginWithGoogle": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "registerNow": "Register for free",
+    "errorInvalid": "Email or password is incorrect. Please try again! 🌟",
+    "errorDisabled": "This account is temporarily disabled. Contact admin to reactivate! 🔒",
+    "errorServer": "The server is busy. Please wait a few minutes and try again! 🛠️",
+    "errorNetwork": "Cannot connect to the server. Please check your network! 🌐",
+    "errorOther": "An error occurred. Please try again! 🎈",
+    "loading": "Connecting..."
+  },
+  "common": {
+    "learnWithKids": "LEARN WITH KIDS",
+    "conquerKnowledge": "Conquer Knowledge with Your Child!",
+    "motivation": "Each lesson is a step closer to big dreams.",
+    "start": "Start",
+    "continue": "Continue",
+    "back": "Back"
+  }
+}
